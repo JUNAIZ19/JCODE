@@ -1,0 +1,11 @@
+{
+  "name": "jcode",
+  "description": "Real-time private messaging, voice and video calling, media sharing, status updates, and channels.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

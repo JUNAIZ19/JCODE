@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html, body {
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle WhatsApp-style doodle wallpaper pattern */
+.wa-wallpaper-default {
+  background-color: #efeae2;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239c9284' stroke-width='1.1' stroke-opacity='0.14'%3E%3Ccircle cx='22' cy='24' r='8'/%3E%3Cpath d='M68 18 l10 4 -4 10 -10 -4z'/%3E%3Cpath d='M98 22 q6 -8 12 0 t-6 10 q-6 -4 -6 -10z'/%3E%3Cpath d='M16 68 c0 -8 16 -8 16 0 c0 6 -8 10 -8 10 s-8 -4 -8 -10z'/%3E%3Cpath d='M58 66 h16 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-12 l-4 4 v-4 a4 4 0 0 1 -4 -4 v-8 a4 4 0 0 1 4 -4z'/%3E%3Cpath d='M98 70 l12 -6 l-4 14z'/%3E%3Cpath d='M24 100 a8 8 0 1 0 12 8'/%3E%3Crect x='66' y='96' width='14' height='12' rx='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.dark .wa-wallpaper-default {
+  background-color: #0b141a;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238696a0' stroke-width='1.1' stroke-opacity='0.08'%3E%3Ccircle cx='22' cy='24' r='8'/%3E%3Cpath d='M68 18 l10 4 -4 10 -10 -4z'/%3E%3Cpath d='M98 22 q6 -8 12 0 t-6 10 q-6 -4 -6 -10z'/%3E%3Cpath d='M16 68 c0 -8 16 -8 16 0 c0 6 -8 10 -8 10 s-8 -4 -8 -10z'/%3E%3Cpath d='M58 66 h16 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-12 l-4 4 v-4 a4 4 0 0 1 -4 -4 v-8 a4 4 0 0 1 4 -4z'/%3E%3Cpath d='M98 70 l12 -6 l-4 14z'/%3E%3Cpath d='M24 100 a8 8 0 1 0 12 8'/%3E%3Crect x='66' y='96' width='14' height='12' rx='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.wa-wallpaper-sage {
+  background-color: #e4efe7;
+  background-image: radial-gradient(circle at 20% 20%, rgba(0, 168, 132, 0.08), transparent 55%), radial-gradient(circle at 80% 80%, rgba(0, 128, 105, 0.08), transparent 55%);
+}
+.dark .wa-wallpaper-sage {
+  background-color: #0b1b18;
+  background-image: radial-gradient(circle at 20% 20%, rgba(0, 168, 132, 0.12), transparent 55%);
+}
+
+.wa-wallpaper-ocean {
+  background-color: #e3eef6;
+  background-image: radial-gradient(circle at 75% 25%, rgba(14, 116, 144, 0.09), transparent 55%);
+}
+.dark .wa-wallpaper-ocean {
+  background-color: #091622;
+  background-image: radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.09), transparent 55%);
+}
+
+.wa-wallpaper-sand {
+  background-color: #f4efe6;
+}
+.dark .wa-wallpaper-sand {
+  background-color: #161412;
+}
+
+.wa-wallpaper-solid {
+  background-color: #f0f2f5;
+}
+.dark .wa-wallpaper-solid {
+  background-color: #111b21;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(134, 150, 160, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(134, 150, 160, 0.55);
+}
+
+/* Smooth transitions */
+@keyframes wa-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-wa-pop {
+  animation: wa-pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wa-pop {
+    animation: none;
+  }
+}

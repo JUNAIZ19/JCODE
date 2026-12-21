@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// Publish these rules in Firebase Console -> Storage -> Rules
+// to enable persistent Firebase Cloud Storage uploads for jcode.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Per-user media & Cloud Storage Vault files (up to 2 GB per file)
+    match /users/{userId}/media/{fileName} {
+      allow read: if isSignedIn();
+      allow create, update: if isOwner(userId)
+        && request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 2 * 1024 * 1024 * 1024;
+      allow delete: if isOwner(userId);
+    }
+
+    // Deny everything else by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
